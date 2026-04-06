@@ -15,15 +15,15 @@ import {
 import { QUESTIONS, RESULTS } from './constants';
 import { Course } from './types';
 
-type QuizState = 'intro' | 'quiz' | 'result';
+type QuizzState = 'intro' | 'quizz' | 'result';
 
 export default function App() {
-  const [state, setState] = useState<QuizState>('intro');
+  const [state, setState] = useState<QuizzState>('intro');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<(Course | null)[]>([]);
 
   const handleStart = () => {
-    setState('quiz');
+    setState('quizz');
     setCurrentQuestionIndex(0);
     setAnswers(new Array(QUESTIONS.length).fill(null));
   };
@@ -94,9 +94,9 @@ export default function App() {
             <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white">
               <GraduationCap size={20} />
             </div>
-            <span className="font-bold tracking-tight text-lg">NOVA IMS <span className="text-stone-400 font-normal">| Quiz</span></span>
+            <span className="font-bold tracking-tight text-lg">NOVA IMS <span className="text-stone-400 font-normal">| Quizz</span></span>
           </div>
-          {state === 'quiz' && (
+          {state === 'quizz' && (
             <div className="hidden sm:flex items-center gap-4">
               <div className="w-32 h-2 bg-stone-200 rounded-full overflow-hidden">
                 <motion.div 
@@ -168,9 +168,9 @@ export default function App() {
             </motion.div>
           )}
 
-          {state === 'quiz' && (
+          {state === 'quizz' && (
             <motion.div
-              key="quiz"
+              key="quizz"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
